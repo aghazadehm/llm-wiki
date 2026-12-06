@@ -23,6 +23,8 @@ The discipline of designing what an LLM sees on every inference call: static rul
 ## Start Here
 
 - [[Context Rot]] — the fundamental constraint that makes context engineering a discipline
+- [[Context Engineering Formal Definition]] — the mathematical formalization beneath the practice
+- [[Context Engineering Taxonomy]] — the two-axis map of components and implementations
 - [[Static Rules]] — the cacheable foundation of every production context pipeline
 - [[MCP Protocol]] — the standard for tool/resource/prompt interoperability
 - [[Harness Engineering]] — feedforward/feedback control system for agent reliability

@@ -23,6 +23,7 @@ Entry point for the source-summary domain. Each page records one raw source — 
 | [[The Anatomy of Prototypes]] | Lim, Stolterman, and Tenenberg's filtering and manifestation dimensions, the two case studies behind them, and the argument against fidelity as the primary descriptor. | [[Anatomy of Prototypes]], [[Prototype Fidelity]] |
 | [[A Systematic Look at Prototyping]] | Floyd's exploratory, experimental, and evolutionary approaches, the five experimental strategies, and the dangers of retaining a prototype as the product. | [[Approaches to Prototyping]], [[Prototype]] |
 | [[Stories and Prototypes as Catalysts for Communication]] | Erickson's account of design as communication, the audiences and stages it involves, and the properties that make stories and prototypes effective. | [[Prototype as Communication Medium]], [[Prototype Fidelity]] |
+| [[A Survey of Context Engineering for Large Language Models]] | Mei et al.'s 1400-paper survey: the formal definition of context engineering, the components-and-implementations taxonomy, and the comprehension-generation asymmetry. | [[Context Engineering Formal Definition]], [[Context Engineering Taxonomy]], [[Context Engineering]] |
 
 ## Not yet summarized
 

@@ -14,6 +14,8 @@ The fundamental constraints that make context engineering a discipline rather th
 ## Written Articles
 
 - [[Context Engineering]] — definition, scope, and why it's distinct from prompt engineering
+- [[Context Engineering Formal Definition]] — the mathematical formalization: assembly function, optimization objective, information-theoretic and Bayesian lenses
+- [[Context Engineering Taxonomy]] — the two-axis map of foundational components and system implementations
 - [[Context Rot]] — performance degradation as input length increases
 - [[Lost in the Middle]] — positional attention bias in transformer models
 - [[Attention Budget]] — the finite capacity every token competes for

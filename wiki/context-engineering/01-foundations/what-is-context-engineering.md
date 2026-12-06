@@ -91,6 +91,8 @@ See [[Attention Budget]] for the measurement framework: token counts by category
 
 ## Related Concepts
 
+- [[Context Engineering Formal Definition]] — the mathematical formalization of the payload-assembly view
+- [[Context Engineering Taxonomy]] — the components-and-implementations map of the field
 - [[Prompt Engineering]] — phrasing the instruction; distinct from assembling the payload
 - [[RAG]] — supplies candidates that context engineering selects from
 - Memory Systems — durable facts across sessions; requires freshness validation (planned)
