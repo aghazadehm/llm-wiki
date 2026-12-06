@@ -21,6 +21,7 @@ The vault's single entry point. It does not restate each domain's article list �
 | `discovery`   | Outcome-focused discovery, visual planning (Impact/User Story Mapping), collaborative specification (BDD/SBE/Example Mapping), and underlying principles. | `wiki/discovery/index.md`  |
 | `sources`     | One summary page per raw source: what it says, where, and what the articles drew from it.                                                 | `wiki/sources/index.md`     |
 | `synthesis`   | Questions answered across the vault, filed back so the vault compounds from its own exploration, not only from its sources.               | `wiki/synthesis/index.md`   |
+| `context-engineering` | The discipline of curating what an LLM sees on every inference call. Covers: **foundations** (context rot, lost-in-the-middle, attention budget), **pipeline steps** (static rules, task formulation, JIT retrieval, verifiers, LLM judges, maintainability sensors), **architecture patterns** (MCP protocol, maturity pyramid, agent harness, harness engineering), and **case studies** (Spotify Honk/Minions). | `wiki/context-engineering/index.md` |
 
 The `sources` and `synthesis` domains are the two that let the wiki grow from more than its books: `sources` records what each raw document actually contributed, and `synthesis` files an answer back into the vault instead of letting it disappear into chat.
 
@@ -30,6 +31,8 @@ The `sources` and `synthesis` domains are the two that let the wiki grow from mo
 - [[Seam]] — the design property that makes a system testable in the first place.
 - [[Legacy Code]] — where testing and design meet code that cannot yet be changed safely.
 - [[RAG]] — the retrieval pattern the llm domain treats most, and the pattern this whole vault is an alternative to.
+- [[Context Rot]] — the fundamental constraint that makes context engineering a discipline.
+- [[Static Rules]] — the cacheable foundation of every production context pipeline.
 
 ## Sources
 

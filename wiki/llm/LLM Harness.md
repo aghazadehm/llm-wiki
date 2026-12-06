@@ -7,7 +7,6 @@ tags:
 aliases:
   - Harness
   - LLM Harness
-  - Harness Engineering
 ---
 
 # LLM Harness
