@@ -24,6 +24,9 @@ Entry point for the source-summary domain. Each page records one raw source — 
 | [[A Systematic Look at Prototyping]] | Floyd's exploratory, experimental, and evolutionary approaches, the five experimental strategies, and the dangers of retaining a prototype as the product. | [[Approaches to Prototyping]], [[Prototype]] |
 | [[Stories and Prototypes as Catalysts for Communication]] | Erickson's account of design as communication, the audiences and stages it involves, and the properties that make stories and prototypes effective. | [[Prototype as Communication Medium]], [[Prototype Fidelity]] |
 | [[A Survey of Context Engineering for Large Language Models]] | Mei et al.'s 1400-paper survey: the formal definition of context engineering, the components-and-implementations taxonomy, and the comprehension-generation asymmetry. | [[Context Engineering Formal Definition]], [[Context Engineering Taxonomy]], [[Context Engineering]] |
+| [[Design Patterns Elements of Reusable Object-Oriented Software]] | The GoF 23-pattern catalog (1997 CD edition), its two core OO design principles, and the creational/structural/behavioral structure. | [[Design Pattern]], [[Composition Over Inheritance]], [[Strategy]], [[Observer]] |
+| [[Relationships between Design Patterns]] | Walter Zimmer's three relationship categories (uses, similar to, combined with), the Objectifier pattern, and the layered catalog view. | [[Design Pattern Relationships]], [[Design Pattern]] |
+| [[Master Design Patterns Intent Table]] | Quick-reference table of all 23 GoF patterns plus Object Pool, Private Class Data, and Null Object, organized by scope, intent, and what varies. | [[Design Pattern]], [[Factory Method]], [[Adapter]], [[Command]] |
 
 ## Not yet summarized
 
@@ -34,3 +37,7 @@ Entry point for the source-summary domain. Each page records one raw source — 
 - Test Driven Development With C# (Jeffrey VanderBilt)
 - Growing Object-Oriented Software, Guided by Tests
 - Agile principles, patterns and practices in C#
+- Head First Design Patterns (Freeman et al.)
+- Design Patterns Explained Simply
+- Design Patterns for Dummies
+- Adaptive Code via C# (Gary McLean Hall)
