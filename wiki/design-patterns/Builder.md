@@ -16,6 +16,28 @@ Objects with many optional parts, ordering rules, or validation steps produce un
 
 ## Mechanism
 
+```mermaid
+classDiagram
+    class Director {
+        -builder: Builder
+        +Construct()
+    }
+    class Builder {
+        <<interface>>
+        +BuildPartA()
+        +BuildPartB()
+    }
+    class ConcreteBuilder {
+        +BuildPartA()
+        +BuildPartB()
+        +GetResult() Product
+    }
+    class Product
+    Director --> Builder : directs
+    Builder <|.. ConcreteBuilder
+    ConcreteBuilder ..> Product : builds
+```
+
 In the GoF formulation, a `Builder` interface defines discrete construction steps (`AddHeader`, `AddRow`, `AddFooter`), concrete builders assemble a specific product representation, and an optional `Director` runs those steps in a prescribed sequence before the caller retrieves the finished result. In everyday application code, the Director is often omitted in favor of a fluent builder (`new HttpRequestBuilder().WithMethod("POST").WithTimeout(5).Build()`).
 
 - **What varies:** how a composite object is constructed and represented.
@@ -36,8 +58,8 @@ var order = new OrderBuilder()
 
 ## Related Concepts
 
-- [[Abstract Factory]] — returns products immediately, whereas Builder assembles one complex result across steps and returns it at the end.
-- [[Factory Method]] — simpler single-call creation when no multi-step assembly is involved.
+- [[Abstract Factory]] — (*similar to*) returns product families immediately, whereas Builder assembles one complex result across steps.
+- [[Factory Method]] — (*similar to*) simpler single-call creation when no multi-step assembly is involved.
 - [[Design Pattern]] — places Builder among the object-creational patterns.
 
 ## My Understanding

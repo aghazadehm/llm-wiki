@@ -12,6 +12,19 @@ Both [[Factory Method]] and [[Abstract Factory]] decouple callers from concrete 
 
 ## Side-by-side comparison
 
+```mermaid
+flowchart LR
+    subgraph FM["Factory Method (inheritance)"]
+        CR["Creator"] <|-- CC["ConcreteCreator"]
+        CC -->|"creates 1"| PR["Product"]
+    end
+
+    subgraph AF["Abstract Factory (composition)"]
+        CL["Client"] -->|"uses"| IF["IAbstractFactory"]
+        IF -->|"creates family"| PA["ProductA + ProductB"]
+    end
+```
+
 | Dimension | Factory Method | Abstract Factory |
 | --- | --- | --- |
 | **GoF scope** | Class (uses inheritance) | Object (uses composition) |

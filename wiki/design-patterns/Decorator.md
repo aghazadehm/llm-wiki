@@ -18,6 +18,30 @@ Cross-cutting enhancements—such as caching, retries, logging, compression, or 
 
 ## Mechanism
 
+```mermaid
+classDiagram
+    class Component {
+        <<interface>>
+        +Operation()
+    }
+    class ConcreteComponent {
+        +Operation()
+    }
+    class Decorator {
+        <<abstract>>
+        -component: Component
+        +Operation()
+    }
+    class ConcreteDecorator {
+        +Operation()
+        +AddedBehavior()
+    }
+    Component <|.. ConcreteComponent
+    Component <|.. Decorator
+    Decorator o--> Component : wraps
+    Decorator <|-- ConcreteDecorator
+```
+
 Both the core component and every decorator implement the same interface. A decorator wraps an inner instance of that interface, performs extra work before and/or after forwarding the call, and returns the result. Because decorators share the component's type, callers remain unaware of how many layers are stacked.
 
 - **What varies:** responsibilities layered onto an object without subclassing.
@@ -52,8 +76,8 @@ public sealed class LoggingOrderRepository : IOrderRepository
 ## Related Concepts
 
 - [[Adapter vs Facade vs Proxy vs Decorator]] — contrasts Decorator with structurally similar wrappers.
-- [[Proxy]] — shares the same interface-preserving wrapper shape, but controls access rather than composing arbitrary behavioral layers.
-- [[Strategy]] — changes the core algorithm inside an object ("changing the guts"), whereas Decorator wraps the outside ("changing the skin").
+- [[Proxy]] — (*similar to*) shares the same interface-preserving wrapper shape, but controls access rather than composing behavioral layers.
+- [[Strategy]] — (*similar to*) changes the core algorithm inside an object ("changing the guts"), whereas Decorator wraps the outside ("changing the skin").
 - [[Composition Over Inheritance]] — the exact principle Decorator applies to avoid subclass explosion.
 - [[Wrap Method]] — a smaller-scale legacy-code refactoring that echoes Decorator at method level.
 

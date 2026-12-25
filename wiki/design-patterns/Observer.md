@@ -19,6 +19,25 @@ When a change in one piece of state must update several unrelated components—f
 
 ## Mechanism
 
+```mermaid
+classDiagram
+    class Subject {
+        -observers: List~Observer~
+        +Attach(o: Observer)
+        +Detach(o: Observer)
+        +Notify()
+    }
+    class Observer {
+        <<interface>>
+        +Update()
+    }
+    class ConcreteObserver {
+        +Update()
+    }
+    Subject o--> Observer : notifies
+    Observer <|.. ConcreteObserver
+```
+
 The subject maintains a subscriber collection and exposes subscribe/unsubscribe operations. When its state changes, it iterates through subscribers and invokes a common notification contract. Two data-delivery models are common:
 
 - **Push model:** the subject sends detailed change data in the notification arguments.
@@ -36,8 +55,8 @@ The subject maintains a subscriber collection and exposes subscribe/unsubscribe 
 ## Related Concepts
 
 - [[Design Pattern Relationships]] — notes how Observer frequently partners with other patterns in event-driven architectures.
-- [[Command]] — observers are sometimes triggered by commands, or queue commands to handle notifications asynchronously.
-- [[State]] — state transitions often emit observer notifications to external views.
+- [[Command]] — (*combined with*) observers are sometimes triggered by commands, or queue commands to handle notifications asynchronously.
+- [[State]] — (*combined with*) state transitions often emit observer notifications to external views.
 
 ## My Understanding
 

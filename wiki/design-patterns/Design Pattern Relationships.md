@@ -32,6 +32,71 @@ Zimmer (Section 5, pp. 6-7) groups the GoF patterns into three layers so develop
 - **Patterns for typical software problems**: higher-level reusable solutions built atop the basic layer, such as [[Abstract Factory]] and [[Builder]].
 - **Domain-specific patterns**: patterns tied more tightly to particular application areas.
 
+Because Zimmer finds that the **X uses Y** relation is acyclic, the three layers stack without circular dependencies (Section 5.1, p. 5).
+
+```mermaid
+flowchart TB
+    subgraph L3["Domain-specific layer"]
+        INT["Interpreter"]
+    end
+
+    subgraph L2["Typical software problems layer"]
+        AF["Abstract Factory"]
+        BLD["Builder"]
+        CMD["Command"]
+        ITR["Iterator"]
+        OBS["Observer"]
+        ST["State"]
+        BR["Bridge"]
+        VIS["Visitor"]
+    end
+
+    subgraph L1["Basic design patterns and techniques"]
+        OBJ["Objectifier"]
+        TM["Template Method"]
+        ADP["Adapter"]
+        DEC["Decorator"]
+        PRX["Proxy"]
+        FAC["Facade (Glue)"]
+        SGL["Singleton (Solitaire)"]
+        CMP["Composite"]
+        MED["Mediator"]
+        MEM["Memento"]
+    end
+
+    AF -->|"uses (via Factory Method)"| TM
+    ST -->|"uses"| OBJ
+    BR -.->|"may use"| ADP
+    INT -.->|"uses"| CMP
+```
+
+## Key relationship map (written patterns)
+
+```mermaid
+flowchart LR
+    AF["Abstract Factory"] -->|"uses"| FM["Factory Method"]
+    FM -.->|"combined with"| TM["Template Method"]
+    AF -.->|"similar to"| BLD["Builder"]
+    STR["Strategy"] -.->|"similar to"| ST["State"]
+    STR -.->|"similar to"| TM
+    DEC["Decorator"] -.->|"similar to"| PRX["Proxy"]
+    CMD["Command"] -.->|"combined with"| OBS["Observer"]
+    ST -.->|"combined with"| OBS
+    SGL["Singleton"] -.->|"combined with"| AF
+```
+
+Solid arrows mark **uses** relationships, and dashed arrows mark **similar to** or **combined with** links.
+
+## Zimmer's key revisions to the GoF links
+
+Section 4.2 (p. 5) revises several relationships from the original GoF catalog:
+
+- **Factory Method as a link:** Because Abstract Factory often relies on Factory Method and Factory Method frequently acts as a primitive inside Template Method, Zimmer treats Factory Method as a *uses* arrow between Abstract Factory and Template Method rather than a standalone pattern.
+- **Separating Adapter from Decorator and Proxy:** Because Adapter changes an object's interface while Decorator and Proxy keep it unchanged, Zimmer removes the similarity link between Adapter and those two wrappers.
+- **State uses Objectifier:** Zimmer replaces the similarity link between Strategy (generalized as Objectifier) and State with a *uses* link, arguing that State applies Objectifier in its own solution.
+- **Bridge may use Adapter:** Adapters can standardize incompatible implementors (such as lists, arrays, and tables) to match a Bridge's common implementor interface.
+- **Objectifier and Template Method:** Both serve the similar purpose of varying behavior, one via composition and the other via subclassing.
+
 From the similarity cluster around [[Strategy]], [[Builder]], [[Command]], Iterator, and Visitor, Zimmer extracts **Objectifier** (Section 4.1, p. 4; Appendix A, pp. 9-10)—a general pattern that turns variable behavior into a standalone class so clients can swap it at runtime.
 
 ## Trade-offs and limits

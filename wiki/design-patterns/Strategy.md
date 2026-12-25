@@ -18,6 +18,27 @@ When a class supports multiple ways to perform the same task—such as pricing d
 
 ## Mechanism
 
+```mermaid
+classDiagram
+    class Context {
+        -strategy: Strategy
+        +Execute()
+    }
+    class Strategy {
+        <<interface>>
+        +Algorithm()
+    }
+    class ConcreteStrategyA {
+        +Algorithm()
+    }
+    class ConcreteStrategyB {
+        +Algorithm()
+    }
+    Context o--> Strategy : delegates to
+    Strategy <|.. ConcreteStrategyA
+    Strategy <|.. ConcreteStrategyB
+```
+
 Extract each algorithm into its own class implementing a shared `IStrategy` interface. The `Context` holds a reference to `IStrategy` (supplied through [[Dependency Injection]] or a setter) and delegates the computation to it.
 
 - **What varies:** the algorithm selected for a task.
@@ -48,9 +69,9 @@ public sealed class CartPricer
 ## Related Concepts
 
 - [[Strategy vs State]] — explains how Strategy differs from State despite nearly identical diagrams.
-- [[Template Method]] — varies algorithm steps via inheritance rather than swapping the entire algorithm via composition.
+- [[Template Method]] — (*similar to*) varies algorithm steps via inheritance rather than swapping the entire algorithm via composition.
 - [[Composition Over Inheritance]] — the underlying principle enabling runtime algorithm replacement.
-- [[State]] — shares the delegation structure, but swaps behavior driven by internal lifecycle transitions.
+- [[State]] — (*similar structure*) swaps behavior driven by internal lifecycle transitions.
 - [[Dependency Injection]] — commonly delivers the active strategy to its context.
 
 ## My Understanding

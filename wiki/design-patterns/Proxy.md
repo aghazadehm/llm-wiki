@@ -18,6 +18,26 @@ Sometimes a client should not talk directly to a real object—because creating 
 
 ## Mechanism
 
+```mermaid
+classDiagram
+    class Client
+    class Subject {
+        <<interface>>
+        +Request()
+    }
+    class RealSubject {
+        +Request()
+    }
+    class Proxy {
+        -realSubject: RealSubject
+        +Request()
+    }
+    Client --> Subject : uses
+    Subject <|.. RealSubject
+    Subject <|.. Proxy
+    Proxy --> RealSubject : controls access
+```
+
 The proxy implements the exact same interface as the real subject and forwards authorized requests to it. GoF (Gamma et al., p. 233) highlights common proxy roles:
 
 - **Virtual proxy:** defers creating an expensive object until its first actual use (lazy loading).
@@ -37,8 +57,8 @@ The proxy implements the exact same interface as the real subject and forwards a
 ## Related Concepts
 
 - [[Adapter vs Facade vs Proxy vs Decorator]] — separates Proxy's access-control intent from Decorator, Adapter, and Facade.
-- [[Decorator]] — uses a similar structure, but is usually composed dynamically by the client rather than hiding or managing the real subject itself.
-- [[Adapter]] — changes the interface, whereas Proxy keeps the interface unchanged.
+- [[Decorator]] — (*similar to*) uses the same wrapper structure, but is usually composed dynamically by the client rather than hiding or managing the real subject.
+- [[Adapter]] — (*distinct per Zimmer*) changes the interface, whereas Proxy keeps the interface unchanged.
 
 ## My Understanding
 

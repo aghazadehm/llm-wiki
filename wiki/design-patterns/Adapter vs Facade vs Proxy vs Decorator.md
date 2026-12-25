@@ -21,6 +21,14 @@ Four structural patterns all place a wrapper object in front of existing code. R
 
 ## Quick mental test
 
+```mermaid
+flowchart TB
+    A["Adapter"] -->|"new expected interface"| A1["1 incompatible class"]
+    F["Facade"] -->|"new simpler interface"| F1["Many subsystem classes"]
+    P["Proxy"] -->|"same interface"| P1["Controls access to 1 subject"]
+    D["Decorator"] -->|"same interface"| D1["Adds stackable behavior"]
+```
+
 - **Adapter:** "This class has the right behavior but the *wrong shape*."
 - **Facade:** "This subsystem has too many moving parts; give me *one simple doorway*."
 - **Proxy:** "Control *when, where, or whether* callers reach this object."

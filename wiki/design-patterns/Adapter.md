@@ -18,6 +18,25 @@ You frequently need to integrate a third-party SDK, legacy module, or external s
 
 ## Mechanism
 
+```mermaid
+classDiagram
+    class Client
+    class Target {
+        <<interface>>
+        +Request()
+    }
+    class ObjectAdapter {
+        -adaptee: Adaptee
+        +Request()
+    }
+    class Adaptee {
+        +SpecificRequest()
+    }
+    Client --> Target : uses
+    Target <|.. ObjectAdapter
+    ObjectAdapter o--> Adaptee : translates to
+```
+
 Two forms exist in GoF (Gamma et al., p. 157):
 
 - **Object adapter (preferred):** implements the target interface and holds a composed reference to the *adaptee*, translating incoming calls and return values. Works even when the adaptee is sealed or subclassed independently.
@@ -46,8 +65,8 @@ public sealed class VendorEmailAdapter : IEmailSender
 
 - [[Adapter vs Facade vs Proxy vs Decorator]] — separates Adapter from other wrapper patterns by intent.
 - [[Facade]] — defines a new, simplified interface over a whole subsystem rather than adapting one class to an existing interface.
-- [[Decorator]] — keeps the same interface while adding behavior.
-- [[Proxy]] — keeps the same interface while controlling access.
+- [[Decorator]] — (*distinct per Zimmer*) keeps the same interface while adding behavior.
+- [[Proxy]] — (*distinct per Zimmer*) keeps the same interface while controlling access.
 - [[Composition Over Inheritance]] — explains why object adapters are favored over class adapters.
 
 ## My Understanding

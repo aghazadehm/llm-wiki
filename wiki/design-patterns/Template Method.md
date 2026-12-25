@@ -16,6 +16,25 @@ Two or more workflows frequently share the exact same outer sequence—validate 
 
 ## Mechanism
 
+```mermaid
+classDiagram
+    class AbstractClass {
+        <<abstract>>
+        +TemplateMethod()
+        #StepOne()*
+        #StepTwo()
+    }
+    class ConcreteClassA {
+        #StepOne()
+        #StepTwo()
+    }
+    class ConcreteClassB {
+        #StepOne()
+    }
+    AbstractClass <|-- ConcreteClassA
+    AbstractClass <|-- ConcreteClassB
+```
+
 The abstract base class implements a fixed public method (the *template method*) that calls abstract operations (required subclass steps) and optional *hook* methods (empty or default virtual steps subclasses may override). This follows the Hollywood Principle: "don't call us, we'll call you"—the base class controls flow, while subclasses plug in details.
 
 - **What varies:** individual steps inside a fixed algorithm skeleton.
@@ -46,8 +65,8 @@ public abstract class DataImporter
 ## Related Concepts
 
 - [[Composition Over Inheritance]] — explains why Template Method's inheritance binding is a deliberate trade-off against Strategy.
-- [[Strategy]] — swaps the entire algorithm via composition at runtime instead of overriding steps in a subclass.
-- [[Factory Method]] — often called as one of the deferred steps inside a template method.
+- [[Strategy]] — (*similar to*) swaps the entire algorithm via composition at runtime instead of overriding steps in a subclass.
+- [[Factory Method]] — (*combined with*) often called as one of the deferred steps inside a template method.
 - [[Design Pattern Relationships]] — places Template Method in Zimmer's basic layer alongside Objectifier.
 
 ## My Understanding

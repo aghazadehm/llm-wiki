@@ -12,6 +12,23 @@ tags:
 
 ## Side-by-side comparison
 
+```mermaid
+flowchart LR
+    subgraph STR["Strategy: caller picks algorithm"]
+        C1["Client"] -->|"sets"| CTX1["Context"]
+        CTX1 -->|"delegates"| IS["IStrategy"]
+        IS --- SA["PolicyA"]
+        IS --- SB["PolicyB"]
+    end
+
+    subgraph ST["State: object transitions itself"]
+        CTX2["Context"] -->|"delegates"| IST["IState"]
+        IST --- S1["Draft"]
+        IST --- S2["Paid"]
+        S1 -->|"transitions"| S2
+    end
+```
+
 | Dimension | Strategy | State |
 | --- | --- | --- |
 | **Core intent** | Select one interchangeable algorithm for a task | Change an object's behavior as its internal lifecycle evolves |

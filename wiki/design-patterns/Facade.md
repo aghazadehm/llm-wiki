@@ -18,6 +18,21 @@ Most applications accumulate subsystems composed of several coordinating classes
 
 ## Mechanism
 
+```mermaid
+classDiagram
+    class Client
+    class Facade {
+        +SimpleOperation()
+    }
+    class SubsystemA
+    class SubsystemB
+    class SubsystemC
+    Client --> Facade : calls
+    Facade --> SubsystemA : coordinates
+    Facade --> SubsystemB : coordinates
+    Facade --> SubsystemC : coordinates
+```
+
 A facade class exposes a small set of task-oriented methods tailored to common client workflows. Internally, it delegates to the appropriate subsystem objects in the right sequence. Crucially, Facade does not necessarily lock away the subsystem—advanced callers can still reach lower-level classes directly if they genuinely need fine-grained control.
 
 - **What varies:** the interface exposed for an entire subsystem.

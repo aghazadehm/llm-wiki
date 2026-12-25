@@ -18,6 +18,29 @@ Workflow entities such as orders, documents, network connections, or media playe
 
 ## Mechanism
 
+```mermaid
+classDiagram
+    class Context {
+        -state: State
+        +Request()
+        +SetState(s: State)
+    }
+    class State {
+        <<interface>>
+        +Handle(ctx: Context)
+    }
+    class ConcreteStateA {
+        +Handle(ctx: Context)
+    }
+    class ConcreteStateB {
+        +Handle(ctx: Context)
+    }
+    Context o--> State : delegates to
+    State <|.. ConcreteStateA
+    State <|.. ConcreteStateB
+    ConcreteStateA ..> ConcreteStateB : transitions to
+```
+
 Each lifecycle state becomes a separate class implementing a common `IState` interface. The host object (*context*) keeps a reference to its current state object and delegates state-dependent requests to it. Transitions occur by replacing the context's current state reference—either inside the concrete state objects themselves or inside the context using transition rules.
 
 - **What varies:** the internal states of an object and the behavior valid in each state.
@@ -32,8 +55,8 @@ Each lifecycle state becomes a separate class implementing a common `IState` int
 ## Related Concepts
 
 - [[Strategy vs State]] — contrasts State's internal lifecycle transitions with Strategy's externally selected algorithms.
-- [[Strategy]] — shares the same delegation shape, but differs in who triggers swaps and why.
-- [[Observer]] — external components often subscribe to state transitions.
+- [[Strategy]] — (*similar structure*) shares the delegation shape, though Zimmer treats State as using Objectifier internally.
+- [[Observer]] — (*combined with*) external components often subscribe to state transitions.
 - [[Composition Over Inheritance]] — replacing conditional state flags with composed state objects.
 
 ## My Understanding

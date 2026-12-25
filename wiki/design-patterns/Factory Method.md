@@ -18,6 +18,26 @@ When a framework or base class knows *when* it needs a new object (for example, 
 
 ## Mechanism
 
+```mermaid
+classDiagram
+    class Creator {
+        <<abstract>>
+        +CreateProduct()* Product
+        +Operation()
+    }
+    class ConcreteCreator {
+        +CreateProduct() Product
+    }
+    class Product {
+        <<interface>>
+    }
+    class ConcreteProduct
+    Creator <|-- ConcreteCreator
+    Product <|.. ConcreteProduct
+    ConcreteCreator ..> ConcreteProduct : creates
+    Creator --> Product : uses
+```
+
 A `Creator` class declares a `CreateProduct()` factory method returning a product interface or base type. Its business logic calls `CreateProduct()` instead of `new`. Concrete subclasses override the factory method to return their specific product.
 
 - **What varies:** the concrete subclass of the object being instantiated.
@@ -44,9 +64,9 @@ public abstract class ReportExporter
 
 ## Related Concepts
 
-- [[Abstract Factory]] — frequently implements its product-creation operations using factory methods.
+- [[Abstract Factory]] — (*used by*) concrete abstract factories frequently implement product creation as factory methods.
 - [[Factory Method vs Abstract Factory]] — contrasts single-product inheritance with multi-product composition.
-- [[Template Method]] — factory methods are often invoked as steps inside a template method skeleton.
+- [[Template Method]] — (*combined with*) factory methods often act as primitive steps called inside a template method skeleton.
 - [[Seam]] — overriding a factory method in a test subclass is a classic object seam.
 
 ## My Understanding

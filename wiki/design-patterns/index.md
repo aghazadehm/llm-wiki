@@ -16,6 +16,53 @@ Entry point for the object-oriented design patterns domain. It maps the foundati
 - [[Composition Over Inheritance]] — why delegating behavior through object references usually scales better than deep subclass hierarchies.
 - [[Design Pattern Relationships]] — Walter Zimmer's three relationship categories (uses, similar to, combined with) and layered catalog view.
 
+## Domain map
+
+```mermaid
+flowchart LR
+    subgraph Found["Foundations"]
+        DP["Design Pattern"]
+        COI["Composition Over Inheritance"]
+        DPR["Design Pattern Relationships"]
+    end
+
+    subgraph Creat["Creational"]
+        FM["Factory Method"]
+        AF["Abstract Factory"]
+        BLD["Builder"]
+        SGL["Singleton"]
+    end
+
+    subgraph Struct["Structural"]
+        ADP["Adapter"]
+        DEC["Decorator"]
+        FAC["Facade"]
+        PRX["Proxy"]
+    end
+
+    subgraph Behav["Behavioral"]
+        STR["Strategy"]
+        OBS["Observer"]
+        ST["State"]
+        CMD["Command"]
+        TM["Template Method"]
+    end
+
+    subgraph Other["Other Vault Domains"]
+        SEAM["Seam"]
+        DI["Dependency Injection"]
+        TD["Test Doubles"]
+    end
+
+    COI --> STR
+    COI --> DEC
+    DI --> AF
+    DI --> STR
+    SEAM --> FM
+    SGL -.->|"hinders"| TD
+    AF -->|"uses"| FM
+```
+
 ## Written pattern articles
 
 ### Creational

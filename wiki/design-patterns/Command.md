@@ -19,6 +19,32 @@ Direct method calls execute immediately and vanish: you cannot easily place them
 
 ## Mechanism
 
+```mermaid
+classDiagram
+    class Client
+    class Invoker {
+        -command: Command
+        +Run()
+    }
+    class Command {
+        <<interface>>
+        +Execute()
+        +Undo()
+    }
+    class ConcreteCommand {
+        -receiver: Receiver
+        +Execute()
+        +Undo()
+    }
+    class Receiver {
+        +Action()
+    }
+    Client ..> ConcreteCommand : creates
+    Invoker o--> Command : invokes
+    Command <|.. ConcreteCommand
+    ConcreteCommand --> Receiver : delegates to
+```
+
 Define an `ICommand` interface (typically `Execute()`, and optionally `Undo()`). Each concrete command stores its receiver reference and any parameters needed to perform the request. An *invoker* (menu item, worker loop, dispatcher) stores or triggers command objects without knowing what concrete work they perform.
 
 - **What varies:** when, where, and how a request is executed.
@@ -42,8 +68,8 @@ public interface ICommand
 ## Related Concepts
 
 - [[Design Pattern Relationships]] — highlights how Command can be combined with Memento (planned) for undo support or Composite (planned) for macros.
-- [[Strategy]] — both encapsulate behavior as objects; Strategy represents *how* to compute a result, while Command represents *a request to do something*.
-- [[Observer]] — listeners can enqueue commands to defer side effects outside notification loops.
+- [[Strategy]] — (*similar to*) both encapsulate behavior as objects; Strategy represents *how* to compute a result, while Command represents *a request to do something*.
+- [[Observer]] — (*combined with*) listeners can enqueue commands to defer side effects outside notification loops.
 
 ## My Understanding
 

@@ -18,6 +18,32 @@ Systems that support multiple environments, themes, or storage backends often co
 
 ## Mechanism
 
+```mermaid
+classDiagram
+    class AbstractFactory {
+        <<interface>>
+        +CreateProductA() AbstractProductA
+        +CreateProductB() AbstractProductB
+    }
+    class ConcreteFactory1 {
+        +CreateProductA() AbstractProductA
+        +CreateProductB() AbstractProductB
+    }
+    class AbstractProductA {
+        <<interface>>
+    }
+    class AbstractProductB {
+        <<interface>>
+    }
+    class Client
+    AbstractFactory <|.. ConcreteFactory1
+    ConcreteFactory1 ..> AbstractProductA : creates
+    ConcreteFactory1 ..> AbstractProductB : creates
+    Client --> AbstractFactory : uses
+    Client --> AbstractProductA : uses
+    Client --> AbstractProductB : uses
+```
+
 An `IAbstractFactory` declares one creation method per product type in the family (`CreateButton()`, `CreateMenu()`, `CreateDialog()`). Each concrete factory (`DarkThemeFactory`, `LightThemeFactory`) implements those methods to return compatible concrete products. The application receives one factory instance—typically via [[Dependency Injection]]—and passes it where products are needed.
 
 - **What varies:** entire families of collaborating product objects.
@@ -31,11 +57,11 @@ An `IAbstractFactory` declares one creation method per product type in the famil
 
 ## Related Concepts
 
-- [[Factory Method]] — often used inside concrete abstract factories to instantiate each product.
+- [[Factory Method]] — (*uses*) concrete abstract factories often implement each creation operation as a factory method.
 - [[Factory Method vs Abstract Factory]] — compares scope, intent, and extension trade-offs.
-- [[Builder]] — constructs one complex object step by step rather than returning a family of separate products immediately.
+- [[Builder]] — (*similar to*) constructs one complex object step by step rather than returning a family of separate products immediately.
 - [[Dependency Injection]] — the usual way a chosen concrete factory is supplied to application code.
-- [[Singleton]] — concrete factories are sometimes scoped as singletons because they carry no per-request state.
+- [[Singleton]] — (*combined with*) stateless concrete factories are often scoped as singletons.
 
 ## My Understanding
 

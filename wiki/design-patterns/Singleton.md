@@ -19,6 +19,17 @@ Some resources are inherently shared or expensive to coordinate across multiple 
 
 ## Mechanism
 
+```mermaid
+classDiagram
+    class Singleton {
+        -instance: Singleton
+        -Singleton()
+        +Instance()$ Singleton
+        +Operation()
+    }
+    Singleton --> Singleton : holds sole instance
+```
+
 The class hides its constructor (`private`), stores the single instance in a static field, and exposes a static accessor (`Instance`) that lazily or eagerly creates and returns that instance. In multithreaded runtimes, initialization must be synchronized (for example, via `Lazy<T>` in C# or a static initializer).
 
 - **What varies:** the sole instance of a class (and sometimes a subclass chosen at startup).
@@ -38,7 +49,7 @@ Singleton is one of the most controversial GoF patterns because its global acces
 - [[Dependency Injection]] — separates lifetime management (one instance per app) from class design.
 - [[Test Doubles]] — explains why hidden global singletons resist substitution during unit testing.
 - [[Seam]] — highlights why static `Instance` calls close off clean object seams.
-- [[Abstract Factory]] — concrete factories are sometimes registered as single instances when stateless.
+- [[Abstract Factory]] — (*combined with*) stateless concrete factories are sometimes registered as single instances.
 
 ## My Understanding
 
